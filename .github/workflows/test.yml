@@ -1,0 +1,14 @@
+name: tests
+on:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+       - uses: actions/checkout@v4
+       - uses: astral-sh/setup-uv@v5
+       - run : uv sync
+       - name: 准备测试配置
+         run : cp.env_example.env
+       - run : uv run pytest -q
