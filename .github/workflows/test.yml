@@ -10,5 +10,5 @@ jobs:
        - uses: astral-sh/setup-uv@v5
        - run : uv sync
        - name: 准备测试配置
-         run : cp.env.example.env
+         run : cp .env_example .env
        - run : uv run pytest -q
