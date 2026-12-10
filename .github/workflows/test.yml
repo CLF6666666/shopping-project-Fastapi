@@ -6,16 +6,17 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-       - uses: actions/checkout@v4
-       - uses: astral-sh/setup-uv@v5
-       - run : uv sync
-       - name: 准备测试配置
-         run : cp .env_example .env
-       - run: uv run pytest -q --alluredir allure-results --clean-alluredir
-
-       - name: 上传 Allure 结果
-         if: always()
-         uses: actions/upload-artifact@v4
-         with:
-           name: 测试报告
-           path: allure-results
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - name: 准备测试配置
+        run: cp .env.test.example .env.test
+      - run: uv run pytest -q --alluredir allure-results --clean-alluredir
+        env:
+          APP_ENV: test
+      - name: 上传 Allure 结果
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 测试报告
+          path: allure-results

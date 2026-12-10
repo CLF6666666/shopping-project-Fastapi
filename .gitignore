@@ -1,5 +1,7 @@
 # Python-generated files
 .env
+.env.dev
+.env.test
 __pycache__/
 *.py[cod]
 .pytest_cache/
